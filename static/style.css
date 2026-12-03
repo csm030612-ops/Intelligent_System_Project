@@ -60,3 +60,14 @@ section.box.generated { border: 1px dashed var(--mark); }
 
 .trail { margin: -.5rem 0 1rem; color: var(--muted); font-size: .9rem; }
 section.box p.limit { margin: .75rem 0 0; color: var(--muted); font-size: .88rem; }
+
+[hidden] { display: none !important; }
+.kind { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1.5rem 0 0; }
+.kind > span { font-weight: 600; }
+.picker { margin-top: .75rem; }
+.picker > div { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+input[type="text"] {
+  font: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; padding: .5rem .75rem; width: 8rem;
+}
+.similar + h3 { margin-top: 1rem; }

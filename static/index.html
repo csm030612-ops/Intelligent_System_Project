@@ -9,13 +9,24 @@
 <body>
   <header class="top">
     <h1>취약점 학습 노트</h1>
-    <p class="basis">OWASP Top 10:2025 기준</p>
+    <p class="basis">OWASP Top 10:2025 기준, CWE는 MITRE 공식 데이터</p>
   </header>
 
   <main>
+    <div class="kind" role="radiogroup" aria-label="종류">
+      <span>종류</span>
+      <label><input type="radio" name="kind" value="owasp" checked> OWASP Top 10</label>
+      <label><input type="radio" name="kind" value="cwe"> CWE</label>
+    </div>
     <div class="picker">
-      <label for="category">카테고리</label>
-      <select id="category" disabled></select>
+      <div id="owasp-field">
+        <label for="category">카테고리</label>
+        <select id="category" disabled></select>
+      </div>
+      <div id="cwe-field" hidden>
+        <label for="cwe-num">CWE 번호</label>
+        <input id="cwe-num" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예: 79">
+      </div>
       <button id="go" type="button" disabled>노트 만들기</button>
     </div>
     <p id="status" role="status" aria-live="polite"></p>

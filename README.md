@@ -23,3 +23,6 @@ http://localhost:8000 에서 확인합니다. 생성된 노트는 `cache/`에 �
 | 출력은 textContent로만 렌더링, 링크 새 탭과 noopener | `static/app.js` |
 | GET만 허용, Host 검증, CSP 등 보안 헤더, 생성 횟수 제한 | `main.py` |
 | 연관 검색은 AI가 추천한 항목만 허용, 시작점당 최대 5번 | `main.get_related` |
+| CWE 번호는 정수만 입력, 정규식으로 자릿수를 먼저 막고 변환 후 범위(1~99999) 재확인 | `catalog.parse_ref`, `app.js` |
+| MITRE API 주소는 고정 접두사에서만 생성, 번호가 다른 응답은 거부 | `sources.fetch_cwe` |
+| OWASP와 CWE 연결은 OWASP 공식 매핑에서 코드가 만들고, AI는 후보 안에서만 선택 | `sources.mapped_cwes`, `llm._pick_links`, `main._generate` |
