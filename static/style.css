@@ -1,0 +1,59 @@
+:root {
+  --paper: #edf0f2; --card: #fbfcfc; --ink: #17232e; --muted: #566573; --line: #cbd3da;
+  --accent: #0e6e6e; --accent-ink: #ffffff; --mark: #8a4f06; --mark-bg: #fbf1df; --error: #a3261f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12181d; --card: #1a2229; --ink: #e6ecf0; --muted: #9aa9b5; --line: #2b3640;
+    --accent: #5fc4bf; --accent-ink: #0b1418; --mark: #e0a458; --mark-bg: #2a2216; --error: #ff8a80;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.7 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+.top, main { width: min(960px, 100% - 2rem); margin-inline: auto; }
+.top { padding: 2rem 0 1rem; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
+.basis { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; }
+
+.picker { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.5rem 0 .5rem; }
+.picker label { font-weight: 600; }
+select, button {
+  font: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; padding: .5rem .75rem;
+}
+select { min-width: 18rem; max-width: 100%; }
+button { cursor: pointer; }
+#go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#status { min-height: 1.7em; margin: 0 0 1rem; color: var(--muted); }
+#status.error { color: var(--error); }
+
+#note h2 { margin: 0 0 1.25rem; font-size: 1.4rem; }
+#note h2:focus { outline: none; }
+#note h2 small { font-weight: 400; color: var(--muted); margin-right: .5rem; }
+
+.grid { display: grid; gap: 1rem; margin-bottom: 1rem; }
+@media (min-width: 900px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+section.box { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.grid section.box { margin-bottom: 0; }
+section.box h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+section.box p { margin: 0 0 .75rem; max-width: 70ch; }
+section.box ul { margin: 0 0 .75rem; padding-left: 1.25rem; max-width: 70ch; }
+section.box > :last-child { margin-bottom: 0; }
+
+/* 점선 테두리와 라벨은 이 박스가 AI가 재구성한 내용임을 알려준다 */
+section.box.generated { border: 1px dashed var(--mark); }
+.tag { display: inline-block; margin-bottom: .5rem; padding: 0 .5rem; border-radius: 4px; background: var(--mark-bg); color: var(--mark); font-size: .8rem; }
+
+.similar { display: grid; gap: .5rem; }
+.similar button { text-align: left; width: 100%; }
+.similar button span { display: block; color: var(--muted); font-size: .88rem; }
+
+.sources { margin: 1.5rem 0 3rem; font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.sources a { color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .75rem; text-decoration: none; }
+.sources a:hover { text-decoration: underline; }

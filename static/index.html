@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>취약점 학습 노트</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>취약점 학습 노트</h1>
+    <p class="basis">OWASP Top 10:2025 기준</p>
+  </header>
+
+  <main>
+    <div class="picker">
+      <label for="category">카테고리</label>
+      <select id="category" disabled></select>
+      <button id="go" type="button" disabled>노트 만들기</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <article id="note" hidden></article>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
