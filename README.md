@@ -22,3 +22,4 @@ http://localhost:8000 에서 확인합니다. 생성된 노트는 `cache/`에 �
 | 출처 박스와 "AI가 재구성한 예시" 라벨은 코드가 채움 | `llm.build_note`, `app.js` |
 | 출력은 textContent로만 렌더링, 링크 새 탭과 noopener | `static/app.js` |
 | GET만 허용, Host 검증, CSP 등 보안 헤더, 생성 횟수 제한 | `main.py` |
+| 연관 검색은 AI가 추천한 항목만 허용, 시작점당 최대 5번 | `main.get_related` |

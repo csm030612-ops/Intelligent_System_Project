@@ -58,6 +58,7 @@ def test_llm_gets_no_tools_and_output_is_cleaned():
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "CACHE_DIR", tmp_path)
     main._memory.clear()
+    main._chain["used"] = 0
     return TestClient(main.app, base_url="http://localhost")
 
 
@@ -86,3 +87,36 @@ def test_security_headers_present(client):
     resp = client.get("/")
     assert "script-src 'self'" in resp.headers["content-security-policy"]
     assert resp.headers["x-content-type-options"] == "nosniff"
+
+
+def _seed():
+    for n in range(1, 11):
+        others = [m for m in range(1, 11) if m != n][:3]
+        main._memory[n] = {
+            "num": n, "code": f"A{n:02d}", "name": "x", "features": "f", "scenario": "s", "defense": "d",
+            "similar": [{"num": m, "code": f"A{m:02d}", "name": "x", "reason": ""} for m in others],
+            "sources": [],
+        }
+
+
+def test_related_only_recommended_and_capped_at_five(client):
+    _seed()
+    assert client.get("/api/notes/1/related/9").status_code == 400
+    for i, (a, b) in enumerate([(1, 2), (2, 3), (3, 4), (4, 1), (1, 2)], 1):
+        resp = client.get(f"/api/notes/{a}/related/{b}")
+        assert resp.status_code == 200 and resp.json()["chain"]["used"] == i
+    assert client.get("/api/notes/2/related/3").status_code == 429
+    assert client.get("/api/notes/1").json()["chain"]["used"] == 0
+    assert client.get("/api/notes/1/related/2").status_code == 200
+
+
+def test_failed_related_does_not_use_up_chain(client, monkeypatch):
+    _seed()
+    del main._memory[2]
+
+    async def boom(cat):
+        raise SourceError("down")
+
+    monkeypatch.setattr(main, "fetch_official_text", boom)
+    assert client.get("/api/notes/1/related/2").status_code == 502
+    assert main._chain["used"] == 0

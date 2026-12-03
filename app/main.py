@@ -86,13 +86,23 @@ async def categories():
     return [{"num": c.num, "code": c.code, "name": c.name} for c in CATEGORIES]
 
 
-@app.get("/api/notes/{raw_id}")
-async def get_note(raw_id: str):
+MAX_RELATED = 5
+# 단일 사용자 로컬 앱 전제의 전역 카운터. 여러 사용자가 쓰게 되면 세션별로 나눠야 한다.
+_chain = {"used": 0}
+
+
+def _parse(raw: str):
     try:
-        cat = parse_id(raw_id)
+        return parse_id(raw)
     except ValueError:
         raise HTTPException(400, "1부터 10 사이의 카테고리 번호만 사용할 수 있어요.")
 
+
+def _with_chain(note: dict) -> dict:
+    return {**note, "chain": {"used": _chain["used"], "max": MAX_RELATED}}
+
+
+async def _get_or_build(cat) -> dict:
     if (note := _load(cat.num)) is not None:
         return note
 
@@ -112,6 +122,32 @@ async def get_note(raw_id: str):
             raise HTTPException(502, "노트를 정리하는 중 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.")
         _store(cat.num, note)
         return note
+
+
+@app.get("/api/notes/{raw_id}")
+async def get_note(raw_id: str):
+    note = await _get_or_build(_parse(raw_id))
+    _chain["used"] = 0  # 드롭다운에서 새로 고른 카테고리는 새 탐색의 시작
+    return _with_chain(note)
+
+
+@app.get("/api/notes/{raw_from}/related/{raw_to}")
+async def get_related(raw_from: str, raw_to: str):
+    src, dst = _parse(raw_from), _parse(raw_to)
+    base = _load(src.num) or {}
+    allowed = {x.get("num") for x in base.get("similar", []) if isinstance(x, dict)}
+    if dst.num not in allowed:
+        raise HTTPException(400, "AI가 추천한 항목만 연관 검색할 수 있어요.")
+    if _chain["used"] >= MAX_RELATED:
+        raise HTTPException(429, f"연관 검색은 최대 {MAX_RELATED}번까지예요. 카테고리를 새로 골라 다시 시작해 주세요.")
+
+    _chain["used"] += 1  # 동시 요청이 한도를 넘지 못하게 먼저 올리고, 실패하면 되돌린다
+    try:
+        note = await _get_or_build(dst)
+    except Exception:
+        _chain["used"] -= 1
+        raise
+    return _with_chain(note)
 
 
 @app.get("/")

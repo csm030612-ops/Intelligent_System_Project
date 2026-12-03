@@ -57,3 +57,6 @@ section.box.generated { border: 1px dashed var(--mark); }
 .sources { margin: 1.5rem 0 3rem; font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .sources a { color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .75rem; text-decoration: none; }
 .sources a:hover { text-decoration: underline; }
+
+.trail { margin: -.5rem 0 1rem; color: var(--muted); font-size: .9rem; }
+section.box p.limit { margin: .75rem 0 0; color: var(--muted); font-size: .88rem; }
